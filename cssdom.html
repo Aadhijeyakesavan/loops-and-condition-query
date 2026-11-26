@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Operations</title>
+</head>
+<body>
+
+    <h2>CSS Operations</h2>
+
+    <p class="text">Welcome to JavaScript DOM</p>
+
+    <button onclick="menu()">Show Menu</button>
+
+    <script>
+
+        function menu() {
+
+            let choice = prompt(
+                "1. Change Color\n" +
+                "2. Increase Font Size\n" +
+                "3. Hide Element\n" +
+                "4. Exit\n\n" +
+                "Enter Your Choice:"
+            );
+
+            let text = document.querySelector(".text");
+
+            switch(choice) {
+
+                case "1":
+                    text.style.color = "red";
+                    break;
+
+                case "2":
+                    text.style.fontSize = "30px";
+                    break;
+
+                case "3":
+                    text.style.display = "none";
+                    break;
+
+                case "4":
+                    alert("Thank You");
+                    break;
+
+                default:
+                    alert("Invalid Choice");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu Driven Program</title>
+</head>
+<body>
+
+    <h2>Menu Driven Program</h2>
+
+    <button onclick="menu()">Show Menu</button>
+
+    <p class="result"></p>
+
+    <script>
+
+        function menu() {
+
+            let choice = prompt(
+                "1. Read Text from DOM\n" +
+                "2. Add Two Numbers from DOM\n" +
+                "3. Change CSS using DOM\n" +
+                "4. Exit\n\n" +
+                "Enter your choice:"
+            );
+
+            switch(choice) {
+
+                case "1":
+                    document.querySelector(".result").innerHTML =
+                    "Hello JavaScript";
+                    break;
+
+                case "2":
+                    let a = Number(prompt("Enter first number"));
+                    let b = Number(prompt("Enter second number"));
+
+                    let total = a + b;
+
+                    document.querySelector(".result").innerHTML =
+                    "Total = " + total;
+                    break;
+
+                case "3":
+                    let text = document.querySelector(".result");
+
+                    text.style.color = "blue";
+                    text.style.fontSize = "25px";
+
+                    text.innerHTML = "CSS Changed Successfully";
+                    break;
+
+                case "4":
+                    alert("Thank You");
+                    break;
+
+                default:
+                    alert("Invalid Choice");
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
