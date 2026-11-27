@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Login</title>
+</head>
+
+<body>
+
+    <div>
+        <h1>User Login</h1>
+
+        <form id="loginForm">
+
+            <label>User Name : </label>
+            <input type="text" id="userField">
+            <br><br>
+
+            <label>Secret Key : </label>
+
+            <span style="position: relative; display: inline-block;">
+
+                <input type="password" id="passwordField"
+                style="padding-right: 25px;">
+
+                <span id="eyeIcon"
+                onclick="showPassword()"
+                style="position: absolute; right: 5px; top: 2px; cursor: pointer;">
+                    👁
+                </span>
+
+            </span>
+
+            <br><br>
+
+            <input type="submit" value="Submit">
+
+        </form>
+
+        <p id="displayName"></p>
+        <p id="displayPassword"></p>
+
+    </div>
+
+    <script>
+
+        function showPassword() {
+
+            let password = document.getElementById("passwordField");
+
+            let eye = document.getElementById("eyeIcon");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                eye.innerText = "🙈";
+
+            } else {
+
+                password.type = "password";
+                eye.innerText = "👁";
+
+            }
+
+        }
+
+
+        let formData = document.getElementById("loginForm");
+
+        formData.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            let userValue = document.getElementById("userField").value;
+
+            let passwordValue = document.getElementById("passwordField").value;
+
+            document.getElementById("displayName").innerText = userValue;
+
+            document.getElementById("displayPassword").innerText = passwordValue;
+
+        });
+
+    </script>
+
+</body>
+</html>

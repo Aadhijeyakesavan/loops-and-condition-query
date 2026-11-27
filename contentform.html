@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e0f2fe;
+            padding: 30px;
+        }
+
+        .container {
+            width: 350px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submitted-item {
+            background: #dbeafe;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            line-height: 25px;
+        }
+
+        #formMessage {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Contact Form</h2>
+
+        <form id="contactForm">
+
+            <input type="text" id="name" placeholder="Enter Name" required>
+
+            <input type="email" id="email" placeholder="Enter Email" required>
+
+            <input type="text" id="phone" placeholder="Enter Phone" required>
+
+            <textarea id="message" placeholder="Enter Message" required></textarea>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+        <p id="formMessage"></p>
+
+        <h3>Submitted Details</h3>
+
+        <div id="submittedDetails">
+            Your details will appear here.
+        </div>
+
+    </div>
+
+    <script>
+
+        const contactForm = document.getElementById("contactForm");
+
+        const formMessage = document.getElementById("formMessage");
+
+        const submittedDetails = document.getElementById("submittedDetails");
+
+        contactForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let message = document.getElementById("message").value;
+
+            let item = document.createElement("div");
+
+            item.className = "submitted-item";
+
+            let p1 = document.createElement("p");
+            p1.textContent = "Name: " + name;
+
+            let p2 = document.createElement("p");
+            p2.textContent = "Email: " + email;
+
+            let p3 = document.createElement("p");
+            p3.textContent = "Phone: " + phone;
+
+            let p4 = document.createElement("p");
+            p4.textContent = "Message: " + message;
+
+            item.appendChild(p1);
+            item.appendChild(p2);
+            item.appendChild(p3);
+            item.appendChild(p4);
+
+            if (submittedDetails.textContent === "Your details will appear here.") {
+                submittedDetails.innerHTML = "";
+            }
+
+            submittedDetails.prepend(item);
+
+            formMessage.textContent = "Details submitted successfully!";
+
+            contactForm.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>

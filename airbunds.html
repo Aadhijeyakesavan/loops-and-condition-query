@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mobile Phone Card</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #fef3c7, #fff7ed, #fed7aa);
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .card {
+            width: 280px;
+            padding: 20px;
+            background: linear-gradient(145deg, #ffffff, #fff7ed);
+            border: 2px solid #ea580c;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.15);
+        }
+
+        .card img {
+            width: 180px;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        h2 {
+            margin: 10px;
+            color: #9a3412;
+        }
+
+        .price {
+            color: #dc2626;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 22px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ea580c, #c2410c);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.25);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #9a3412, #ea580c);
+            transform: scale(1.08);
+        }
+
+        #quantity {
+            font-size: 24px;
+            font-weight: bold;
+            color: #16a34a;
+            margin: 15px;
+        }
+
+        .result {
+            background: linear-gradient(135deg, #fed7aa, #ffedd5);
+            color: #9a3412;
+            padding: 12px;
+            border: 1px solid #fdba74;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .result h3 {
+            color: #9a3412;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"
+            alt="MOBILE PHONE">
+
+        <h2>SMARTPHONE</h2>
+
+        <p class="price">₹15,999</p>
+
+        <button id="minus">−</button>
+
+        <span id="quantity">0</span>
+
+        <button id="plus">+</button>
+
+        <div class="result">
+
+            <h3>
+                Selected Quantity:
+                <span id="selected">0</span>
+            </h3>
+
+            <h3>
+                Total Price: ₹<span id="total">0</span>
+            </h3>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let count = 0;
+        let amount = 15999;
+
+        let plus = document.getElementById("plus");
+        let minus = document.getElementById("minus");
+        let qty = document.getElementById("quantity");
+        let selected = document.getElementById("selected");
+        let total = document.getElementById("total");
+
+        plus.addEventListener("click", function () {
+            count++;
+            updatestatus();
+        });
+
+        minus.addEventListener("click", function () {
+            if (count > 0) {
+                count--;
+                updatestatus();
+            }
+        });
+
+        function updatestatus() {
+            qty.innerText = count;
+            selected.innerText = count;
+            total.innerText = count * amount;
+        }
+
+    </script>
+
+</body>
+
+</html>
